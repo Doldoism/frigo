@@ -370,7 +370,7 @@
       if (explorerContent) {
         mobile = document.createElement("div")
         mobile.className = "fr-utility-mobile"
-        explorerContent.prepend(mobile)
+        explorerContent.appendChild(mobile)
       }
     }
     if (mobile && !mobile.querySelector(".fr-sponsor-button")) {
@@ -382,6 +382,23 @@
   let guideState = null
 
   const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms))
+  const waitFor = (selector, timeout = 900) =>
+    new Promise((resolve) => {
+      const started = Date.now()
+      const tick = () => {
+        const element = selector ? document.querySelector(selector) : null
+        if (element && element.getClientRects().length) {
+          resolve(element)
+          return
+        }
+        if (Date.now() - started >= timeout) {
+          resolve(null)
+          return
+        }
+        window.setTimeout(tick, 50)
+      }
+      tick()
+    })
   const mobileGuide = () => window.innerWidth <= 800
   const isDrawerOpen = () => {
     const explorer = document.querySelector(".explorer")
@@ -498,19 +515,10 @@
       },
       {
         page: "解表药",
-        title: guideText.mobileTreeTitle,
-        body: guideText.mobileTreeBody,
-        selector: ".explorer-content",
-        before: async () => {
-          await setDrawer(true)
-          await wait(250)
-        },
-      },
-      {
-        page: "解表药",
         title: guideText.graphTitle,
         body: guideText.graphBody,
         selector: ".graph",
+        top: true,
         before: async () => {
           await setDrawer(false)
           await wait(150)
@@ -521,6 +529,7 @@
         title: guideText.backlinksTitle,
         body: guideText.backlinksBody,
         selector: ".backlinks",
+        top: true,
       },
       {
         page: "解表药",
@@ -534,6 +543,7 @@
         title: guideText.sponsorTitle,
         body: guideText.sponsorBody,
         selector: ".fr-utility-mobile .fr-sponsor-button",
+        top: true,
         before: async () => {
           await setDrawer(true)
           await wait(250)
@@ -613,11 +623,14 @@
         await wait(300)
       }
       if (step.before) await step.before()
+      if (step.selector === ".fr-feedback-button") addFeedbackButton()
+      if (step.selector && step.selector.includes("fr-sponsor-button")) ensureSponsorButton()
 
-      const target = step.selector ? document.querySelector(step.selector) : null
-      if (target && target.getClientRects().length) {
+      const target = step.selector ? await waitFor(step.selector) : null
+      if (target) {
         target.scrollIntoView({ block: mobile ? "center" : "nearest", behavior: "instant" })
       }
+      card.classList.toggle("is-top", mobile && !!step.top)
 
       card.innerHTML = `
         <div class="fr-guide-kicker">初次带路 ${index + 1} / ${steps.length}</div>
