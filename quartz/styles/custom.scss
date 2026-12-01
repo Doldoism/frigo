@@ -537,8 +537,193 @@ article th {
 /* --- tables of contents / search / misc --------------------------------- */
 
 .breadcrumb-container {
+  display: flex;
+  align-items: center;
   font-size: 0.82rem;
   opacity: 1;
+}
+
+.fr-feedback-button {
+  margin-left: auto;
+  padding: 0 0 0 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--fr-orange);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.fr-feedback-button:hover {
+  color: var(--fr-orange-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fr-feedback-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+.fr-feedback-modal[hidden] {
+  display: none;
+}
+
+.fr-feedback-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 24, 36, 0.5);
+}
+
+.fr-feedback-dialog {
+  position: relative;
+  width: min(92vw, 520px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.4rem 1.4rem 1.2rem;
+  border: 4px solid var(--fr-orange);
+  background: var(--fr-paper);
+  color: var(--fr-ink);
+  box-shadow: 0 18px 50px rgba(20, 24, 36, 0.25);
+}
+
+.fr-feedback-dialog h3 {
+  margin: 0 0 0.3rem;
+  color: var(--fr-blue);
+  font-size: 1.3rem;
+}
+
+.fr-feedback-note {
+  margin: 0 0 0.9rem;
+  color: var(--fr-muted);
+  font-size: 0.9rem;
+}
+
+.fr-feedback-close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.7rem;
+  border: 0;
+  background: transparent;
+  color: var(--fr-muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fr-feedback-form label {
+  display: block;
+  margin: 0 0 0.75rem;
+  color: var(--fr-muted);
+  font-size: 0.88rem;
+}
+
+.fr-feedback-form input[type="text"],
+.fr-feedback-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--fr-line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--fr-ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+:root[saved-theme="dark"] .fr-feedback-form input[type="text"],
+:root[saved-theme="dark"] .fr-feedback-form textarea {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.fr-feedback-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.fr-feedback-gotcha {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0;
+}
+
+.fr-feedback-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.fr-feedback-actions button {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--fr-orange);
+  background: var(--fr-orange);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.fr-feedback-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.fr-feedback-status {
+  color: var(--fr-muted);
+  font-size: 0.85rem;
+}
+
+body.fr-feedback-open {
+  overflow: hidden;
+}
+
+.fr-prevnext {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: var(--fr-line-width);
+  max-width: 100%;
+  margin: 2.2rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fr-line);
+  font-size: 0.92rem;
+}
+
+.fr-prevnext a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-width: 48%;
+  color: var(--fr-orange);
+  text-decoration: none;
+}
+
+.fr-prevnext .fr-prevnext-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.fr-prevnext-label {
+  color: var(--fr-muted);
+  font-size: 0.78rem;
+}
+
+.fr-prevnext-title {
+  color: var(--fr-orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fr-prevnext a:hover .fr-prevnext-title {
+  color: var(--fr-orange-deep);
 }
 
 .breadcrumb-container .breadcrumb-element:first-child > a {
@@ -748,6 +933,19 @@ article th {
   .note-properties,
   .center > article {
     width: 100%;
+  }
+
+  .fr-prevnext {
+    flex-direction: column;
+    gap: 0.7rem;
+    width: 100%;
+  }
+
+  .fr-prevnext a,
+  .fr-prevnext .fr-prevnext-next {
+    max-width: 100%;
+    margin-left: 0;
+    text-align: left;
   }
 
   .sidebar.right {
