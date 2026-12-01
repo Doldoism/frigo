@@ -4,6 +4,7 @@
   const ORDER_URL = `${BASE}/static/nav-order.txt`
   const INDEX_URL = `${BASE}/static/contentIndex.json`
   const FEEDBACK_ENDPOINT = "https://formspree.io/f/xrpqwdpz"
+  const GUIDE_KEY = "frigo-guide-done-v1"
   let drawerOpenedAt = 0
 
   document.addEventListener(
@@ -38,6 +39,10 @@
     return s
   }
 
+  // Quartz slugs replace spaces with hyphens; normalize both sides so files
+  // such as "羌活 VS 独活" match the order file's original filename.
+  const navKey = (value) => strip(value).replace(/\s+/g, "-").toLowerCase()
+
   const loadOrder = () => {
     if (!orderPromise) {
       orderPromise = fetch(ORDER_URL, { cache: "no-cache" })
@@ -47,7 +52,7 @@
             .split(/\r?\n/)
             .map((line) => line.trim())
             .filter((line) => line && !line.startsWith("#"))
-            .map(strip),
+            .map(navKey),
         )
         .catch(() => [])
     }
@@ -72,7 +77,7 @@
 
   const linkKey = (anchor) => {
     if (!anchor) return ""
-    return strip((anchor.getAttribute("href") || "").split("#")[0])
+    return navKey((anchor.getAttribute("href") || "").split("#")[0])
   }
 
   const reorderExplorer = async () => {
@@ -119,7 +124,7 @@
     })
     if (!entries.length) return
 
-    const keyOf = (entry) => strip(entry.filePath)
+    const keyOf = (entry) => navKey(entry.filePath)
     entries.sort((a, b) => {
       const ar = rank.has(keyOf(a)) ? rank.get(keyOf(a)) : Number.POSITIVE_INFINITY
       const br = rank.has(keyOf(b)) ? rank.get(keyOf(b)) : Number.POSITIVE_INFINITY
@@ -370,6 +375,16 @@
       return button
     }
 
+    const makeHelpButton = () => {
+      const button = document.createElement("button")
+      button.type = "button"
+      button.className = "fr-help-button"
+      button.textContent = "?"
+      button.setAttribute("aria-label", "重新查看初次带路")
+      button.addEventListener("click", openHelp)
+      return button
+    }
+
     let desktop = document.querySelector(".fr-utility-desktop")
     if (!desktop) {
       desktop = document.createElement("div")
@@ -381,8 +396,9 @@
         else left.appendChild(desktop)
       }
     }
-    if (desktop && !desktop.querySelector(".fr-sponsor-button")) {
-      desktop.appendChild(makeButton())
+    if (desktop) {
+      if (!desktop.querySelector(".fr-sponsor-button")) desktop.appendChild(makeButton())
+      if (!desktop.querySelector(".fr-help-button")) desktop.appendChild(makeHelpButton())
     }
 
     let mobile = document.querySelector(".fr-utility-mobile")
@@ -395,9 +411,8 @@
       }
     }
     if (mobile) {
-      if (!mobile.querySelector(".fr-sponsor-button")) {
-        mobile.appendChild(makeButton())
-      }
+      if (!mobile.querySelector(".fr-sponsor-button")) mobile.appendChild(makeButton())
+      if (!mobile.querySelector(".fr-help-button")) mobile.appendChild(makeHelpButton())
     }
   }
 
@@ -490,8 +505,24 @@
     mobileTreeBody: "搜索框可以找笔记；下面是目录，点笔记名就能进入。",
   }
 
-  const startGuide = () => {
+  const showGuideToast = () => {
+    document.querySelectorAll(".fr-guide-toast").forEach((el) => el.remove())
+    const toast = document.createElement("div")
+    toast.className = "fr-guide-toast"
+    toast.textContent = "以后可以点左栏的 ? 重新查看"
+    document.body.appendChild(toast)
+    window.setTimeout(() => toast.remove(), 2500)
+  }
+
+  const startGuide = (force = false) => {
     if (guideShown || currentSlug() !== "index") return
+    if (!force) {
+      try {
+        if (localStorage.getItem(GUIDE_KEY) === "done") return
+      } catch (error) {
+        // Private mode can block storage; show the guide in that case.
+      }
+    }
     guideShown = true
     const mobile = mobileGuide()
 
@@ -566,7 +597,6 @@
         title: guideText.sponsorTitle,
         body: guideText.sponsorBody,
         selector: ".fr-utility-mobile .fr-sponsor-button",
-        top: true,
         before: async () => {
           await setDrawer(true)
           await wait(250)
@@ -590,11 +620,17 @@
     const card = root.querySelector(".fr-guide-card")
     let index = 0
 
-    const close = () => {
+    const close = (completed = false) => {
       root.remove()
       document.body.classList.remove("fr-guide-open")
       guideState = null
       setDrawer(false)
+      try {
+        localStorage.setItem(GUIDE_KEY, "done")
+      } catch (error) {
+        // Storage unavailable; the guide will simply show again next time.
+      }
+      if (completed) showGuideToast()
     }
 
     const placeCard = (target, center) => {
@@ -677,7 +713,7 @@
       }
       card.querySelector(".fr-guide-next").addEventListener("click", async () => {
         if (index === steps.length - 1) {
-          close()
+          close(true)
           return
         }
         index += 1
@@ -695,6 +731,25 @@
     document.addEventListener("nav", keepMounted)
     backdrop.hidden = false
     render()
+  }
+
+  const openHelp = () => {
+    try {
+      localStorage.removeItem(GUIDE_KEY)
+    } catch (error) {
+      // Ignore storage failures.
+    }
+    guideShown = false
+    if (currentSlug() === "index") {
+      startGuide(true)
+      return
+    }
+    const home = document.querySelector(".page-title a")
+    if (home) {
+      home.click()
+    } else {
+      window.location.href = `${BASE}/`
+    }
   }
 
   const run = () => {

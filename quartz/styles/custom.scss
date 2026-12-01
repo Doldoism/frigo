@@ -763,6 +763,29 @@ body.fr-feedback-open {
   background: #12864a;
 }
 
+.fr-help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--fr-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fr-orange);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fr-help-button:hover {
+  background: var(--fr-orange);
+  color: #ffffff;
+}
+
 .fr-sponsor-modal {
   position: fixed;
   inset: 0;
@@ -981,6 +1004,21 @@ body.fr-sponsor-open {
   flex: 1;
 }
 
+.fr-guide-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 4000;
+  transform: translateX(-50%);
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--fr-orange);
+  background: var(--fr-paper);
+  color: var(--fr-ink);
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(20, 24, 36, 0.18);
+  white-space: nowrap;
+}
+
 body.fr-guide-open {
   overflow: hidden;
 }
@@ -1189,11 +1227,6 @@ body.fr-guide-open {
     background-color: var(--fr-header);
     background-image: none;
     color: var(--fr-header-ink);
-    transition: transform 0.24s ease;
-  }
-
-  .sidebar.left.fr-header-hidden {
-    transform: translateY(-100%);
   }
 
   .sidebar.left .page-title {
