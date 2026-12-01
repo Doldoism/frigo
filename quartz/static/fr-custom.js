@@ -370,7 +370,7 @@
       if (explorerContent) {
         mobile = document.createElement("div")
         mobile.className = "fr-utility-mobile"
-        explorerContent.appendChild(mobile)
+        explorerContent.prepend(mobile)
       }
     }
     if (mobile && !mobile.querySelector(".fr-sponsor-button")) {

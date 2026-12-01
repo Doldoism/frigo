@@ -107,7 +107,8 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" href={iconPath} />
+        <link rel="icon" type="image/png" href={`${iconPath}?v=3`} />
+        <link rel="shortcut icon" type="image/png" href={`${iconPath}?v=3`} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 
@@ -147,7 +148,7 @@ export default (() => {
             `,
           }}
         />
-        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=5"} defer />
+        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=6"} defer />
       </head>
     )
   }
