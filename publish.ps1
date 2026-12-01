@@ -1,4 +1,4 @@
-# 方案 B 发布脚本：把 Obsidian 公开文件夹同步到 Quartz，再推送到 GitHub。
+﻿# 方案 B 发布脚本：把 Obsidian 公开文件夹同步到 Quartz，再推送到 GitHub。
 # 日常使用：双击同目录的“发布文库.cmd”，不需要手动复制或提交。
 
 $ErrorActionPreference = "Stop"
