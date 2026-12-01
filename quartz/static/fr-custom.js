@@ -240,15 +240,50 @@
   ]
 
   const setSponsorAmount = (modal, value) => {
-    const amount = SPONSOR_AMOUNTS.find((item) => item.value === value) || SPONSOR_AMOUNTS[1]
-    modal.querySelectorAll(".fr-sponsor-amount").forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.amount === amount.value)
-    })
+    const amount = SPONSOR_AMOUNTS.find((item) => item.value === value) || null
     const image = modal.querySelector(".fr-sponsor-qr")
-    image.src = `${BASE}/static/sponsor/${amount.value}.png`
-    image.alt = `微信赞助二维码，金额 ${amount.label}`
-    modal.querySelector(".fr-sponsor-current").textContent = amount.label
+    const placeholder = modal.querySelector(".fr-sponsor-placeholder")
+    const current = modal.querySelector(".fr-sponsor-current")
+
+    modal.querySelectorAll(".fr-sponsor-amount").forEach((button) => {
+      button.classList.toggle("is-active", !!amount && button.dataset.amount === amount.value)
+    })
+
+    if (!amount) {
+      modal.dataset.amount = ""
+      image.hidden = true
+      image.removeAttribute("src")
+      image.alt = ""
+      placeholder.hidden = false
+      placeholder.textContent = "请选择金额"
+      current.textContent = "未选择"
+      return
+    }
+
     modal.dataset.amount = amount.value
+    current.textContent = amount.label
+    image.hidden = true
+    image.removeAttribute("src")
+    image.alt = ""
+    placeholder.hidden = false
+    placeholder.textContent = "二维码加载中…"
+
+    const token = `${Date.now()}-${Math.random()}`
+    modal.dataset.loadToken = token
+    const loader = new Image()
+    loader.onload = () => {
+      if (modal.dataset.loadToken !== token) return
+      image.src = loader.src
+      image.alt = `微信赞助二维码，金额 ${amount.label}`
+      image.hidden = false
+      placeholder.hidden = true
+    }
+    loader.onerror = () => {
+      if (modal.dataset.loadToken !== token) return
+      placeholder.hidden = false
+      placeholder.textContent = "二维码加载失败，请刷新重试"
+    }
+    loader.src = `${BASE}/static/sponsor/${amount.value}.png`
   }
 
   const ensureSponsorModal = () => {
@@ -262,15 +297,18 @@
       <div class="fr-sponsor-backdrop"></div>
       <div class="fr-sponsor-dialog" role="dialog" aria-modal="true" aria-labelledby="fr-sponsor-heading">
         <button type="button" class="fr-sponsor-close" aria-label="关闭赞助窗口">×</button>
-        <h3 id="fr-sponsor-heading">赞助 Doldo's Frigo</h3>
-        <p class="fr-sponsor-intro">如果这些笔记帮到了你，可以请我喝杯茶。</p>
+        <h3 id="fr-sponsor-heading">赞助Doldo</h3>
+        <p class="fr-sponsor-intro">我的付出能够换来你一次慷慨的捐助吗？</p>
         <div class="fr-sponsor-amounts" role="group" aria-label="选择赞助金额">
           ${SPONSOR_AMOUNTS.map(
             (item) => `<button type="button" class="fr-sponsor-amount" data-amount="${item.value}">${item.label}</button>`,
           ).join("")}
         </div>
-        <p class="fr-sponsor-hint">当前金额：<strong class="fr-sponsor-current">¥1.30</strong></p>
-        <img class="fr-sponsor-qr" src="${BASE}/static/sponsor/1.30.png" alt="微信赞助二维码" />
+        <p class="fr-sponsor-hint">当前金额：<strong class="fr-sponsor-current">未选择</strong></p>
+        <div class="fr-sponsor-qr-wrap">
+          <p class="fr-sponsor-placeholder">请选择金额</p>
+          <img class="fr-sponsor-qr" alt="微信赞助二维码" hidden />
+        </div>
         <p class="fr-sponsor-scan">微信扫一扫，或长按识别二维码。金额已经设置好。</p>
         <p class="fr-sponsor-thanks">谢谢你的支持。</p>
       </div>
@@ -289,13 +327,13 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !modal.hidden) close()
     })
-    setSponsorAmount(modal, "1.30")
+    setSponsorAmount(modal, null)
     return modal
   }
 
-  const openSponsor = (value = "1.30") => {
+  const openSponsor = () => {
     const modal = ensureSponsorModal()
-    setSponsorAmount(modal, value)
+    setSponsorAmount(modal, null)
     modal.hidden = false
     document.body.classList.add("fr-sponsor-open")
   }
@@ -307,7 +345,7 @@
       button.className = "fr-sponsor-button"
       button.textContent = "赞助"
       button.setAttribute("aria-label", "赞助 Doldo's Frigo")
-      button.addEventListener("click", () => openSponsor("1.30"))
+      button.addEventListener("click", () => openSponsor())
       return button
     }
 

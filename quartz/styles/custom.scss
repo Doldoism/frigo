@@ -735,6 +735,7 @@ body.fr-feedback-open {
 .fr-utility-desktop {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
   margin: 0 0 1rem;
   padding-bottom: 0.7rem;
@@ -746,13 +747,14 @@ body.fr-feedback-open {
 }
 
 .fr-sponsor-button {
-  padding: 0.24rem 0.8rem;
+  padding: 0.16rem 0.55rem;
   border: 1px solid #0d7a3a;
   border-radius: 4px;
   background: #18a058;
   color: #ffffff;
   font: inherit;
   font-size: 0.84rem;
+  line-height: 1.3;
   font-weight: 600;
   cursor: pointer;
 }
@@ -850,13 +852,34 @@ body.fr-feedback-open {
   color: #ffffff;
 }
 
+.fr-sponsor-qr-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  margin: 0.6rem 0;
+  border: 1px solid #d7eadf;
+  background: #f7fbf8;
+}
+
+.fr-sponsor-placeholder {
+  margin: 0;
+  padding: 1rem;
+  color: #4d7d62;
+  font-size: 0.88rem;
+}
+
 .fr-sponsor-qr {
   display: block;
   width: 100%;
   max-width: 290px;
   height: auto;
-  margin: 0.6rem auto;
   border: 1px solid #d7eadf;
+}
+
+.fr-sponsor-qr[hidden],
+.fr-sponsor-placeholder[hidden] {
+  display: none;
 }
 
 .fr-sponsor-thanks {
@@ -1071,6 +1094,7 @@ body.fr-guide-open {
   .fr-utility-mobile {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.5rem;
     margin: 0 0 0.9rem;
     padding-bottom: 0.8rem;
