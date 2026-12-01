@@ -38,8 +38,8 @@ if ($robocopyCode -ge 8) {
 }
 
 Write-Host "2/3 提交到 Git ..."
-& git -C $repo add -A content
-$changes = & git -C $repo status --porcelain content
+& git -C $repo add -A content quartz/static/nav-order.txt
+$changes = & git -C $repo status --porcelain content quartz/static/nav-order.txt
 if ($changes) {
     $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
     & git -C $repo commit -m "publish: $stamp"
