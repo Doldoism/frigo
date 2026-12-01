@@ -122,6 +122,31 @@ export default (() => {
             return resource
           }
         })}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (() => {
+                let lastY = 0;
+                const header = () => document.querySelector(".sidebar.left");
+                const onScroll = () => {
+                  if (window.innerWidth > 800) return;
+                  const el = header();
+                  if (!el) return;
+                  const y = window.scrollY;
+                  if (y <= 8) el.classList.remove("fr-header-hidden");
+                  else if (y > lastY + 4) el.classList.add("fr-header-hidden");
+                  else if (y < lastY - 4) el.classList.remove("fr-header-hidden");
+                  lastY = y;
+                };
+                window.addEventListener("scroll", onScroll, { passive: true });
+                document.addEventListener("nav", () => {
+                  lastY = window.scrollY;
+                  header()?.classList.remove("fr-header-hidden");
+                });
+              })();
+            `,
+          }}
+        />
       </head>
     )
   }
