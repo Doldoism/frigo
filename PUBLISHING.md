@@ -1,0 +1,47 @@
+# 文库发布说明（方案 B）
+
+## 日常怎么写、怎么发布
+
+1. 在 Obsidian 里正常写公开文件夹：
+   `E:\道尔多冷冻库壹号\02 法藏\02 闻慧\中药与方剂`
+2. 保存笔记。
+3. 双击仓库里的 **`发布文库.cmd`**。
+4. 等窗口显示“完成”，Cloudflare Pages 会在 1–2 分钟内自动更新：
+   `https://frigo.doldo.top`
+
+不需要手动复制、不需要打开 Git、不需要构建。
+
+## 脚本做了什么
+
+- 把公开文件夹镜像同步到 `content`；
+- 排除 `.obsidian`、`.trash`、`.DS_Store`；
+- 把 `content` 的变化提交到 Git；
+- 推送到 `Doldoism/frigo` 的 `main` 分支；
+- GitHub 推送后，Cloudflare Pages 自动重新构建。
+
+## 边界
+
+- 只有公开文件夹里的内容会被同步；私人笔记只要不放在这个文件夹，就不会被发布。
+- 在公开文件夹里删除/改名笔记，网站也会同步删除/改名；相关链接可能失效。
+- 图片等附件放在公开文件夹里即可，会一起同步。
+- 第一次运行可能弹出 GitHub 登录，登录一次即可。
+- 如果脚本报错，窗口不要马上关，把红字发给我。
+
+## 本地预览（可选）
+
+如果只想在本机看效果，在 `refrigeratory` 目录运行：
+
+```powershell
+node .\quartz\bootstrap-cli.mjs build --serve
+```
+
+然后打开 `http://localhost:8080/`。
+
+## 上线设置（Cloudflare Pages）
+
+- 仓库：`Doldoism/frigo`
+- 分支：`main`
+- Build command：`npm run quartz -- build`
+- Output directory：`public`
+- Node：22（仓库已有 `.node-version`）
+- 自定义域：`frigo.doldo.top`

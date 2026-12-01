@@ -1,3 +1,762 @@
-@use "./variables.scss" as *;
+/* ==========================================================================
+   Doldo's Frigo — Quartz 5 custom skin
+   Main-site language: blue/white polka dots, orange frame, warm paper.
+   No brick texture here: three warm-paper islands, two blue gulls.
+   ========================================================================== */
 
-// put your custom CSS here!
+@font-face {
+  font-family: "WenYuan Rounded SC";
+  src: url("static/fonts/WenYuanRoundedSC-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bevan";
+  src: url("static/fonts/Bevan-2.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arvo Title";
+  src: url("static/fonts/Arvo-Bold-2.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fr-blue: #4e65a4;
+  --fr-header: #4e65a4;
+  --fr-header-ink: #fbf6f2;
+  --fr-orange: #f46f47;
+  --fr-orange-deep: #d95b38;
+  --fr-paper: #fbf6f2;
+  --fr-ink: #2f3550;
+  --fr-muted: #6b6f80;
+  --fr-line: #e4ded4;
+  --fr-gulf: 18px;
+  --fr-frame: 4px;
+  --fr-page-x: 28px;
+  --fr-page-top: 28px;
+  --fr-page-bottom: 10px;
+  --fr-sidebar: clamp(300px, 20vw, 360px);
+  --fr-line-width: clamp(600px, 72%, 850px);
+  --fr-dot: #fbf6f2;
+  --fr-dot-pitch: clamp(16px, 1.4vw, 22px);
+  --fr-dot-radius: clamp(2.6px, 0.225vw, 3.4px);
+  --fr-code-bg: #e4eaf3;
+  --fr-code-border: #c8ccd3;
+  --fr-table-head: #e7ecf4;
+  --fr-quote-bg: #e7f2ff;
+  --fr-title-size: 1.5rem;
+
+  --bodyFont: "WenYuan Rounded SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --headerFont: "WenYuan Rounded SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --codeFont: Consolas, "Courier New", monospace;
+}
+
+:root[saved-theme="dark"] {
+  --fr-paper: #1f1f21;
+  --fr-ink: #f1ede5;
+  --fr-muted: #b7b1a7;
+  --fr-line: #3b3a3d;
+  --fr-blue: #9db0df;
+  --fr-header: #2a3555;
+  --fr-dot: #3d4a70;
+  --fr-code-bg: #2a2d36;
+  --fr-code-border: #4a4e58;
+  --fr-table-head: #2c3140;
+  --fr-quote-bg: #1c2a3d;
+  --fr-orange-deep: #ff8b69;
+}
+
+/* --- page background: blue with paper dots ------------------------------- */
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--fr-ink);
+  background-color: #4e65a4;
+  background-image:
+    radial-gradient(
+      circle var(--fr-dot-radius) at 28% 28%,
+      var(--fr-dot) 0 96%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle var(--fr-dot-radius) at 78% 78%,
+      var(--fr-dot) 0 96%,
+      transparent 100%
+    );
+  background-size: var(--fr-dot-pitch) var(--fr-dot-pitch);
+  background-repeat: repeat;
+  font-family: var(--bodyFont);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+:root[saved-theme="dark"] body {
+  background-color: #141824;
+}
+
+/* --- page frame: three paper islands, two gulls --------------------------- */
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1792px;
+  margin: 0 auto;
+  padding: var(--fr-page-top) var(--fr-page-x) var(--fr-page-bottom);
+  background: transparent;
+}
+
+.page > #quartz-body {
+  column-gap: var(--fr-gulf);
+  row-gap: var(--fr-gulf);
+}
+
+.sidebar.left,
+.center,
+.sidebar.right {
+  box-sizing: border-box;
+  background: var(--fr-paper);
+  border: var(--fr-frame) solid var(--fr-orange);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sidebar.left,
+.sidebar.right {
+  padding: 2.4rem 1.8rem 1.8rem;
+}
+
+.center {
+  padding: 0 2.4rem 2rem;
+}
+
+/* Desktop: fixed shell. The page does not scroll; the center and the two
+   side panels scroll internally, and all three scrollbars stay hidden. */
+@media (min-width: 1200px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .page {
+    height: 100vh;
+  }
+
+  .page > #quartz-body {
+    height: 100%;
+    grid-template-columns: var(--fr-sidebar) minmax(0, 1fr) var(--fr-sidebar);
+  }
+
+  .sidebar.left,
+  .sidebar.right,
+  .center {
+    height: calc(100vh - var(--fr-page-top) - var(--fr-page-bottom));
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .sidebar.left,
+  .sidebar.right {
+    position: static;
+    top: auto;
+  }
+
+  .sidebar.left::-webkit-scrollbar,
+  .sidebar.right::-webkit-scrollbar,
+  .center::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --- reading column ------------------------------------------------------ */
+
+/* The breadcrumb stays pinned at the top of the center panel; everything
+   below it scrolls. `display: contents` lets the breadcrumb be constrained
+   by the scrolling center, not by the short title block. */
+.page-header,
+.page-header > .popover-hint {
+  display: contents;
+}
+
+.breadcrumb-container {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  width: var(--fr-line-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 0 0.7rem;
+  background: var(--fr-paper);
+}
+
+.article-title,
+.note-properties,
+.center > article {
+  width: var(--fr-line-width);
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.center .article-title {
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+article {
+  padding: 0;
+}
+
+article p {
+  margin: 0 0 20px;
+  line-height: 1.8;
+}
+
+article h1 {
+  margin: 0 0 1.2rem;
+  color: var(--fr-ink);
+  font-size: 2.1rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+article h3 {
+  margin: 1.9em 0 0.65em;
+  color: var(--fr-blue);
+  font-size: 1.4em;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+article a {
+  color: var(--fr-orange);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Quartz/GFM styles internal links as pills; this site wants plain orange links. */
+article a.internal,
+article a.tag-link,
+article a[data-slug] {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fr-orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+article a:hover {
+  color: var(--fr-orange-deep);
+}
+
+article a[role="anchor"] {
+  display: none !important;
+}
+
+article blockquote {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem 1rem 1.9rem;
+  border-left: 0;
+  border-radius: 0;
+  background: var(--fr-quote-bg);
+  box-shadow: 0 2px 8px rgba(47, 53, 80, 0.06);
+  color: var(--fr-ink);
+}
+
+article blockquote::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--fr-orange);
+}
+
+article blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+article code:not(pre code) {
+  padding: 0.08em 0.35em;
+  border: 1px solid var(--fr-code-border);
+  border-radius: 2px;
+  background: var(--fr-code-bg);
+  color: var(--fr-ink);
+  font-family: var(--codeFont);
+  font-size: 0.92em;
+}
+
+article pre {
+  overflow-x: auto;
+  border: 1px solid var(--fr-code-border);
+  border-radius: 2px;
+  background: var(--fr-code-bg);
+  font-family: var(--codeFont);
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+article ul,
+article ol {
+  margin: 0.2em 0 22px;
+}
+
+article li + li {
+  margin-top: 0.25em;
+}
+
+article li > ul,
+article li > ol {
+  margin-top: 0.3em;
+  margin-bottom: 0.15em;
+}
+
+article pre code {
+  background: transparent;
+}
+
+article table {
+  border-collapse: collapse;
+}
+
+article th,
+article td {
+  border: 1px solid var(--fr-code-border);
+  padding: 0.4rem 0.7rem;
+}
+
+article th {
+  background: var(--fr-table-head);
+  color: var(--fr-ink);
+  font-weight: 500;
+}
+
+/* Remove Quartz's article divider and footer. */
+.center > hr,
+.page-footer,
+#quartz-body > footer {
+  display: none !important;
+}
+
+.content-meta {
+  display: none !important;
+}
+
+/* --- note properties ----------------------------------------------------- */
+
+.note-properties {
+  margin: 0.7rem 0 1.2rem;
+  border: 1px solid var(--fr-line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  font-size: 0.9rem;
+}
+
+:root[saved-theme="dark"] .note-properties {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.note-properties .note-properties-row {
+  border-bottom-color: var(--fr-line);
+}
+
+.note-properties .note-properties-key {
+  color: var(--fr-muted);
+}
+
+.note-properties .note-properties-title {
+  font-size: 0;
+}
+
+.note-properties .note-properties-title::after {
+  content: "属性";
+  font-size: 0.9rem;
+  color: var(--fr-ink);
+}
+
+.note-properties .note-properties-link,
+.note-properties .note-properties-tag {
+  color: var(--fr-blue);
+  text-decoration: none;
+}
+
+/* --- left sidebar / explorer -------------------------------------------- */
+
+.sidebar.left .page-title {
+  margin: 0 0 1.2rem;
+  font-size: var(--fr-title-size);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.sidebar.left .page-title a {
+  color: var(--fr-ink);
+  text-decoration: none;
+  font-size: 0;
+  white-space: nowrap;
+}
+
+.sidebar.left .page-title a::before {
+  content: "Doldo";
+  font-family: "Bevan", serif;
+  font-size: calc(var(--fr-title-size) * 1.2);
+  font-weight: 400;
+}
+
+.sidebar.left .page-title a::after {
+  content: "'s Frigo";
+  font-family: "Arvo Title", serif;
+  font-size: var(--fr-title-size);
+  font-weight: 700;
+}
+
+.sidebar.left .search-button {
+  border: 1px solid var(--fr-line);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--fr-muted);
+}
+
+:root[saved-theme="dark"] .sidebar.left .search-button {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.explorer {
+  margin-top: 0.8rem;
+}
+
+.explorer .desktop-explorer,
+.explorer .title-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--fr-ink);
+}
+
+.explorer .desktop-explorer svg,
+.explorer .title-button svg {
+  order: -1;
+  margin: 0;
+}
+
+.explorer .desktop-explorer h2,
+.explorer .title-button h2 {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.explorer-content {
+  margin-top: 0.8rem;
+}
+
+.explorer-content ul li > a {
+  display: block;
+  padding: 0.38rem 0.55rem;
+  border-radius: 0;
+  color: var(--fr-ink);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.explorer-content ul li > a:hover,
+.explorer-content ul li > a.active {
+  background: rgba(78, 101, 164, 0.14);
+  color: var(--fr-blue);
+  opacity: 1;
+}
+
+.explorer-content .folder-outer > ul {
+  margin-left: 10px;
+  padding-left: 12px;
+  border-left: 1px solid var(--fr-line);
+}
+
+.explorer-content .folder-icon {
+  color: var(--fr-blue);
+}
+
+/* --- right sidebar / toc ------------------------------------------------- */
+
+.sidebar.right {
+  gap: 1.4rem;
+}
+
+.graph .graph-container {
+  border: 1px solid var(--fr-line);
+  background: #ffffff;
+}
+
+:root[saved-theme="dark"] .graph .graph-container {
+  background: #262628;
+}
+
+.toc .toc-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.toc .toc-header svg {
+  order: -1;
+  margin: 0;
+}
+
+.toc .toc-header h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.toc .toc-content a {
+  color: var(--fr-muted);
+  text-decoration: none;
+}
+
+.toc .toc-content a:hover {
+  color: var(--fr-blue);
+}
+
+/* --- tables of contents / search / misc --------------------------------- */
+
+.breadcrumb-container {
+  font-size: 0.82rem;
+  opacity: 1;
+}
+
+.breadcrumb-container .breadcrumb-element:first-child > a {
+  font-size: 0;
+}
+
+.breadcrumb-container .breadcrumb-element:first-child > a::after {
+  content: "首页";
+  font-size: 0.82rem;
+}
+
+.breadcrumb-container a {
+  color: var(--fr-muted);
+  text-decoration: none;
+}
+
+.search-button p {
+  color: inherit;
+}
+
+/* --- dark mode: deliberately rough first pass --------------------------- */
+
+:root[saved-theme="dark"] .sidebar.left,
+:root[saved-theme="dark"] .center,
+:root[saved-theme="dark"] .sidebar.right {
+  background: var(--fr-paper);
+}
+
+:root[saved-theme="dark"] article h1,
+:root[saved-theme="dark"] article p,
+:root[saved-theme="dark"] article li,
+:root[saved-theme="dark"] article td,
+:root[saved-theme="dark"] .sidebar.left .page-title a,
+:root[saved-theme="dark"] .explorer-content ul li > a {
+  color: var(--fr-ink);
+}
+
+:root[saved-theme="dark"] article h3 {
+  color: var(--fr-blue);
+}
+
+/* --- mobile: full-width blue header; auto-hides on scroll ---------------- */
+
+@media (max-width: 800px) {
+  html,
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .page {
+    max-width: none;
+    height: auto;
+    padding: 0 0 10px;
+  }
+
+  .page > #quartz-body {
+    row-gap: 0;
+    padding: 0;
+  }
+
+  .center,
+  .sidebar.right {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .sidebar.left .explorer .desktop-explorer {
+    display: none !important;
+  }
+
+  .sidebar.left .explorer .mobile-explorer {
+    display: flex !important;
+  }
+
+  .sidebar.left {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: 64px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.4rem 0.75rem;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: flex-start;
+    border: 0;
+    background-color: var(--fr-header);
+    background-image: none;
+    color: var(--fr-header-ink);
+    transition: transform 0.24s ease;
+  }
+
+  .sidebar.left.fr-header-hidden {
+    transform: translateY(-100%);
+  }
+
+  .sidebar.left .page-title {
+    flex: 0 0 auto;
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .sidebar.left .page-title a {
+    color: var(--fr-header-ink);
+    white-space: nowrap;
+  }
+
+  .sidebar.left .page-title a::before {
+    font-size: 1.2rem;
+  }
+
+  .sidebar.left .page-title a::after {
+    content: "'s Frigo";
+    white-space: nowrap;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .sidebar.left > .flex-component {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sidebar.left .spacer {
+    display: none !important;
+  }
+
+  .sidebar.left .flex-component > div:first-child {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sidebar.left .search {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sidebar.left .search .search-button {
+    width: 100%;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    border-color: rgba(251, 246, 242, 0.45);
+    background: rgba(251, 246, 242, 0.12);
+    color: var(--fr-header-ink);
+  }
+
+  .sidebar.left .search-button svg,
+  .sidebar.left .mobile-explorer svg,
+  .sidebar.left .mobile-explorer .lucide-menu {
+    stroke: var(--fr-header-ink);
+  }
+
+  .sidebar.left .darkmode {
+    flex: 0 0 24px;
+    align-self: center;
+    margin: 0;
+    transform: translateY(4px);
+  }
+
+  .sidebar.left .darkmode svg {
+    fill: var(--fr-header-ink);
+  }
+
+  .sidebar.left .explorer:not(.collapsed) .mobile-explorer svg,
+  .sidebar.left .explorer:not(.collapsed) .mobile-explorer .lucide-menu {
+    stroke: var(--fr-ink);
+  }
+
+  .sidebar.left .explorer-content {
+    background: var(--fr-paper);
+    color: var(--fr-ink);
+  }
+
+  .sidebar.left .explorer-content a {
+    color: var(--fr-ink);
+  }
+
+  .center {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 0 1.1rem 1.4rem;
+  }
+
+  .center .breadcrumb-container {
+    position: static;
+    padding: 1rem 0 0.5rem;
+  }
+
+  .center .article-title {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .note-properties,
+  .center > article {
+    width: 100%;
+  }
+
+  .sidebar.right {
+    height: auto;
+    overflow: visible;
+    padding: 1.4rem 1.1rem;
+  }
+
+  article h1 {
+    font-size: 1.7rem;
+  }
+}
