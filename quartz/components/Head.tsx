@@ -127,38 +127,24 @@ export default (() => {
           dangerouslySetInnerHTML={{
             __html: `
               (() => {
-                let lastY = 0;
                 const isMobile = () => window.innerWidth <= 800;
-                const header = () => document.querySelector(".sidebar.left");
                 const drawer = () => document.querySelector(".explorer");
                 const drawerOpen = () => {
                   const el = drawer();
                   return !!el && !el.classList.contains("collapsed");
                 };
-                const onScroll = () => {
-                  if (!isMobile() || drawerOpen()) return;
-                  const el = header();
-                  if (!el) return;
-                  const y = window.scrollY;
-                  if (y <= 8) el.classList.remove("fr-header-hidden");
-                  else if (y > lastY + 4) el.classList.add("fr-header-hidden");
-                  else if (y < lastY - 4) el.classList.remove("fr-header-hidden");
-                  lastY = y;
-                };
-                window.addEventListener("scroll", onScroll, { passive: true });
 
                 let startX = 0;
                 let startY = 0;
-                let lastTouchY = 0;
                 let horizontal = false;
                 document.addEventListener("touchstart", (event) => {
                   if (!isMobile() || event.touches.length !== 1) return;
                   const touch = event.touches[0];
                   startX = touch.clientX;
                   startY = touch.clientY;
-                  lastTouchY = touch.clientY;
                   horizontal = false;
                 }, { passive: true });
+
                 document.addEventListener("touchmove", (event) => {
                   if (!isMobile() || event.touches.length !== 1) return;
                   if (document.body.classList.contains("fr-guide-open")) return;
@@ -176,36 +162,17 @@ export default (() => {
                     return;
                   }
 
-                  if (!horizontal && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-                    if (dx > 0) {
-                      const el = drawer();
-                      if (el) el.classList.remove("collapsed");
-                      horizontal = true;
-                      return;
-                    }
-                  }
-                  if (horizontal) return;
-
-                  const delta = touch.clientY - lastTouchY;
-                  if (Math.abs(delta) > 5) {
-                    const el = header();
-                    if (el) {
-                      if (delta > 0) el.classList.remove("fr-header-hidden");
-                      else el.classList.add("fr-header-hidden");
-                    }
-                    lastTouchY = touch.clientY;
+                  if (!horizontal && dx > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+                    const el = drawer();
+                    if (el) el.classList.remove("collapsed");
+                    horizontal = true;
                   }
                 }, { passive: true });
-
-                document.addEventListener("nav", () => {
-                  lastY = window.scrollY;
-                  header()?.classList.remove("fr-header-hidden");
-                });
               })();
             `,
           }}
         />
-        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=10"} defer />
+        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=12"} defer />
       </head>
     )
   }
