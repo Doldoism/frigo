@@ -233,10 +233,238 @@
     breadcrumb.appendChild(button)
   }
 
+  const SPONSOR_AMOUNTS = [
+    { value: "0.30", label: "¥0.30" },
+    { value: "1.30", label: "¥1.30" },
+    { value: "2.30", label: "¥2.30" },
+  ]
+
+  const setSponsorAmount = (modal, value) => {
+    const amount = SPONSOR_AMOUNTS.find((item) => item.value === value) || SPONSOR_AMOUNTS[1]
+    modal.querySelectorAll(".fr-sponsor-amount").forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.amount === amount.value)
+    })
+    const image = modal.querySelector(".fr-sponsor-qr")
+    image.src = `${BASE}/static/sponsor/${amount.value}.png`
+    image.alt = `微信赞助二维码，金额 ${amount.label}`
+    modal.querySelector(".fr-sponsor-current").textContent = amount.label
+    modal.dataset.amount = amount.value
+  }
+
+  const ensureSponsorModal = () => {
+    let modal = document.querySelector(".fr-sponsor-modal")
+    if (modal) return modal
+
+    modal = document.createElement("div")
+    modal.className = "fr-sponsor-modal"
+    modal.hidden = true
+    modal.innerHTML = `
+      <div class="fr-sponsor-backdrop"></div>
+      <div class="fr-sponsor-dialog" role="dialog" aria-modal="true" aria-labelledby="fr-sponsor-heading">
+        <button type="button" class="fr-sponsor-close" aria-label="关闭赞助窗口">×</button>
+        <h3 id="fr-sponsor-heading">赞助 Doldo's Frigo</h3>
+        <p class="fr-sponsor-intro">如果这些笔记帮到了你，可以请我喝杯茶。</p>
+        <div class="fr-sponsor-amounts" role="group" aria-label="选择赞助金额">
+          ${SPONSOR_AMOUNTS.map(
+            (item) => `<button type="button" class="fr-sponsor-amount" data-amount="${item.value}">${item.label}</button>`,
+          ).join("")}
+        </div>
+        <p class="fr-sponsor-hint">当前金额：<strong class="fr-sponsor-current">¥1.30</strong></p>
+        <img class="fr-sponsor-qr" src="${BASE}/static/sponsor/1.30.png" alt="微信赞助二维码" />
+        <p class="fr-sponsor-scan">微信扫一扫，或长按识别二维码。金额已经设置好。</p>
+        <p class="fr-sponsor-thanks">谢谢你的支持。</p>
+      </div>
+    `
+    document.body.appendChild(modal)
+
+    const close = () => {
+      modal.hidden = true
+      document.body.classList.remove("fr-sponsor-open")
+    }
+    modal.querySelector(".fr-sponsor-backdrop").addEventListener("click", close)
+    modal.querySelector(".fr-sponsor-close").addEventListener("click", close)
+    modal.querySelectorAll(".fr-sponsor-amount").forEach((button) => {
+      button.addEventListener("click", () => setSponsorAmount(modal, button.dataset.amount))
+    })
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) close()
+    })
+    setSponsorAmount(modal, "1.30")
+    return modal
+  }
+
+  const openSponsor = (value = "1.30") => {
+    const modal = ensureSponsorModal()
+    setSponsorAmount(modal, value)
+    modal.hidden = false
+    document.body.classList.add("fr-sponsor-open")
+  }
+
+  const ensureSponsorButton = () => {
+    const makeButton = () => {
+      const button = document.createElement("button")
+      button.type = "button"
+      button.className = "fr-sponsor-button"
+      button.textContent = "赞助"
+      button.setAttribute("aria-label", "赞助 Doldo's Frigo")
+      button.addEventListener("click", () => openSponsor("1.30"))
+      return button
+    }
+
+    let desktop = document.querySelector(".fr-utility-desktop")
+    if (!desktop) {
+      desktop = document.createElement("div")
+      desktop.className = "fr-utility-desktop"
+      const left = document.querySelector(".sidebar.left")
+      if (left) {
+        const explorer = left.querySelector(".explorer")
+        if (explorer) left.insertBefore(desktop, explorer)
+        else left.appendChild(desktop)
+      }
+    }
+    desktop.replaceChildren(makeButton())
+
+    let mobile = document.querySelector(".fr-utility-mobile")
+    if (!mobile) {
+      const explorerContent = document.querySelector(".explorer-content")
+      if (explorerContent) {
+        mobile = document.createElement("div")
+        mobile.className = "fr-utility-mobile"
+        explorerContent.prepend(mobile)
+      }
+    }
+    if (mobile) mobile.replaceChildren(makeButton())
+  }
+
+  let guideShown = false
+
+  const startGuide = () => {
+    if (guideShown || window.innerWidth <= 800) return
+
+    const visible = (selector) => {
+      const element = document.querySelector(selector)
+      return element && element.offsetParent !== null ? element : null
+    }
+
+    const sponsorButton = [...document.querySelectorAll(".fr-sponsor-button")].find(
+      (button) => button.offsetParent !== null,
+    )
+
+    const steps = [
+      {
+        title: "欢迎来到 Doldo's Frigo",
+        body: "这是一个 Obsidian 风格的中药与方剂笔记库。右边还有图谱和反向链接。",
+        target: null,
+      },
+      {
+        title: "关系图谱",
+        body: "拖动可以移动，滚轮可以缩放；点一个节点会跳到对应笔记。连线表示两篇笔记有关联。",
+        target: visible(".graph"),
+      },
+      {
+        title: "反向链接",
+        body: "这里列出哪些笔记提到了当前这一篇，方便顺着关系继续读。",
+        target: visible(".backlinks"),
+      },
+      {
+        title: "反馈",
+        body: "面包屑最右边有“反馈”，可以告诉我这篇笔记哪里需要改。",
+        target: visible(".fr-feedback-button"),
+      },
+      {
+        title: "赞助",
+        body: "如果这个文库帮到了你，可以扫码支持。金额已经预设好。",
+        target: sponsorButton || null,
+      },
+    ].filter((step, index) => index === 0 || step.target)
+    if (steps.length < 2) return
+
+    guideShown = true
+    const root = document.createElement("div")
+    root.className = "fr-guide"
+    root.innerHTML = `
+      <div class="fr-guide-backdrop"></div>
+      <div class="fr-guide-spot" hidden></div>
+      <div class="fr-guide-card" role="dialog" aria-modal="true" aria-labelledby="fr-guide-title"></div>
+    `
+    document.body.appendChild(root)
+    document.body.classList.add("fr-guide-open")
+
+    const backdrop = root.querySelector(".fr-guide-backdrop")
+    const spot = root.querySelector(".fr-guide-spot")
+    const card = root.querySelector(".fr-guide-card")
+    let index = 0
+
+    const close = () => {
+      root.remove()
+      document.body.classList.remove("fr-guide-open")
+    }
+
+    const placeCard = (target, center) => {
+      card.classList.toggle("is-center", center)
+      card.style.left = ""
+      card.style.top = ""
+      if (center || !target) {
+        spot.hidden = true
+        backdrop.hidden = false
+        return
+      }
+      const rect = target.getBoundingClientRect()
+      const padding = 6
+      spot.hidden = false
+      backdrop.hidden = true
+      spot.style.left = `${rect.left - padding}px`
+      spot.style.top = `${rect.top - padding}px`
+      spot.style.width = `${rect.width + padding * 2}px`
+      spot.style.height = `${rect.height + padding * 2}px`
+
+      window.requestAnimationFrame(() => {
+        const cardWidth = card.offsetWidth
+        const cardHeight = card.offsetHeight
+        let left = rect.right + 16
+        if (left + cardWidth > window.innerWidth - 16) left = rect.left - cardWidth - 16
+        if (left < 16) left = 16
+        let top = rect.top
+        if (top + cardHeight > window.innerHeight - 16) top = window.innerHeight - cardHeight - 16
+        if (top < 16) top = 16
+        card.style.left = `${left}px`
+        card.style.top = `${top}px`
+      })
+    }
+
+    const render = () => {
+      const step = steps[index]
+      card.innerHTML = `
+        <div class="fr-guide-kicker">新手引导 ${index + 1} / ${steps.length}</div>
+        <h3 id="fr-guide-title">${step.title}</h3>
+        <p>${step.body}</p>
+        <div class="fr-guide-actions">
+          <button type="button" class="fr-guide-skip">跳过</button>
+          <span class="fr-guide-spacer"></span>
+          ${index > 0 ? '<button type="button" class="fr-guide-prev">上一步</button>' : ""}
+          <button type="button" class="fr-guide-next">${index === steps.length - 1 ? "完成" : "下一步"}</button>
+        </div>
+      `
+      card.querySelector(".fr-guide-skip").addEventListener("click", close)
+      const prev = card.querySelector(".fr-guide-prev")
+      if (prev) prev.addEventListener("click", () => { index -= 1; render() })
+      card.querySelector(".fr-guide-next").addEventListener("click", () => {
+        if (index === steps.length - 1) close()
+        else { index += 1; render() }
+      })
+      placeCard(step.target, !step.target)
+    }
+
+    backdrop.hidden = false
+    render()
+  }
+
   const run = () => {
     addFeedbackButton()
     addPrevNext()
     reorderExplorer()
+    ensureSponsorButton()
+    startGuide()
   }
 
   if (document.readyState === "loading") {
