@@ -221,9 +221,9 @@
   }
 
   const addFeedbackButton = () => {
-    document.querySelectorAll(".fr-feedback-button").forEach((el) => el.remove())
     const breadcrumb = document.querySelector(".breadcrumb-container")
     if (!breadcrumb) return
+    if (breadcrumb.querySelector(".fr-feedback-button")) return
     const button = document.createElement("button")
     button.type = "button"
     button.className = "fr-feedback-button"
@@ -360,7 +360,9 @@
         else left.appendChild(desktop)
       }
     }
-    desktop.replaceChildren(makeButton())
+    if (desktop && !desktop.querySelector(".fr-sponsor-button")) {
+      desktop.appendChild(makeButton())
+    }
 
     let mobile = document.querySelector(".fr-utility-mobile")
     if (!mobile) {
@@ -371,55 +373,177 @@
         explorerContent.prepend(mobile)
       }
     }
-    if (mobile) mobile.replaceChildren(makeButton())
+    if (mobile && !mobile.querySelector(".fr-sponsor-button")) {
+      mobile.appendChild(makeButton())
+    }
   }
 
   let guideShown = false
+  let guideState = null
+
+  const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms))
+  const mobileGuide = () => window.innerWidth <= 800
+  const isDrawerOpen = () => {
+    const explorer = document.querySelector(".explorer")
+    return !!explorer && !explorer.classList.contains("collapsed")
+  }
+  const setDrawer = async (open) => {
+    if (!mobileGuide() || isDrawerOpen() === open) return
+    const explorer = document.querySelector(".explorer")
+    if (!explorer) return
+    explorer.classList.toggle("collapsed", !open)
+    await wait(350)
+  }
+
+  const findLink = (slug) => {
+    if (slug === "index") return document.querySelector(".page-title a")
+    return [...document.querySelectorAll("a[href]")].find((anchor) => {
+      const href = anchor.getAttribute("href")
+      if (!href || href.startsWith("http") || href.startsWith("#")) return false
+      return strip(href) === slug
+    })
+  }
+
+  const navigateTo = (slug) => {
+    if (currentSlug() === slug) return Promise.resolve(true)
+    const link = findLink(slug)
+    if (!link) {
+      window.location.href = `${BASE}/${slug === "index" ? "" : encodeURI(slug)}`
+      return Promise.resolve(false)
+    }
+    return new Promise((resolve) => {
+      let settled = false
+      let timer = null
+      const finish = () => {
+        if (settled) return
+        settled = true
+        document.removeEventListener("nav", finish)
+        if (timer) window.clearInterval(timer)
+        resolve(true)
+      }
+      document.addEventListener("nav", finish, { once: true })
+      link.click()
+      const started = Date.now()
+      timer = window.setInterval(() => {
+        if (currentSlug() === slug || Date.now() - started > 2000) finish()
+      }, 50)
+    })
+  }
+
+  const guideText = {
+    welcomeTitle: "这里是Doldo的冷冻库",
+    welcomeBody:
+      "但愿你还记得什么是Obsidian，本站就是Obsidian结构，有关系图谱，有反向链接，还有……层层的积霜",
+    graphTitle: "关系图谱",
+    graphBody:
+      "拖动可以移动，滚轮可以缩放；点一个节点会跳到对应笔记。连线表示两篇笔记有关联。",
+    backlinksTitle: "反向链接",
+    backlinksBody: "这里列出哪些笔记提到了当前这一篇，方便顺着关系继续读。",
+    feedbackTitle: "反馈",
+    feedbackBody: "每一篇笔记有“反馈”按钮，告诉我这篇笔记哪里值得改动。",
+    sponsorTitle: "赞助",
+    sponsorBody:
+      "如果Doldo的工作帮到了你，你可以慷慨捐助几毛几块钱，帮助我回回血（哭）。",
+    mobileMenuTitle: "左栏入口",
+    mobileMenuBody: "手机上图谱在正文下面。左上角 ☰ 是目录入口，先从这里打开左栏。",
+    mobileTreeTitle: "目录与搜索",
+    mobileTreeBody: "搜索框可以找笔记；下面是目录，点笔记名就能进入。",
+  }
 
   const startGuide = () => {
-    if (guideShown || window.innerWidth <= 800) return
-
-    const visible = (selector) => {
-      const element = document.querySelector(selector)
-      return element && element.offsetParent !== null ? element : null
-    }
-
-    const sponsorButton = [...document.querySelectorAll(".fr-sponsor-button")].find(
-      (button) => button.offsetParent !== null,
-    )
-
-    const steps = [
-      {
-        title: "欢迎来到 Doldo's Frigo",
-        body: "这是一个 Obsidian 风格的中药与方剂笔记库。右边还有图谱和反向链接。",
-        target: null,
-      },
-      {
-        title: "关系图谱",
-        body: "拖动可以移动，滚轮可以缩放；点一个节点会跳到对应笔记。连线表示两篇笔记有关联。",
-        target: visible(".graph"),
-      },
-      {
-        title: "反向链接",
-        body: "这里列出哪些笔记提到了当前这一篇，方便顺着关系继续读。",
-        target: visible(".backlinks"),
-      },
-      {
-        title: "反馈",
-        body: "面包屑最右边有“反馈”，可以告诉我这篇笔记哪里需要改。",
-        target: visible(".fr-feedback-button"),
-      },
-      {
-        title: "赞助",
-        body: "如果这个文库帮到了你，可以扫码支持。金额已经预设好。",
-        target: sponsorButton || null,
-      },
-    ].filter((step, index) => index === 0 || step.target)
-    if (steps.length < 2) return
-
+    if (guideShown || currentSlug() !== "index") return
     guideShown = true
+    const mobile = mobileGuide()
+
+    const desktopSteps = [
+      { page: "index", title: guideText.welcomeTitle, body: guideText.welcomeBody, selector: null },
+      {
+        page: "解表药",
+        title: guideText.graphTitle,
+        body: guideText.graphBody,
+        selector: ".graph",
+      },
+      {
+        page: "解表药",
+        title: guideText.backlinksTitle,
+        body: guideText.backlinksBody,
+        selector: ".backlinks",
+      },
+      {
+        page: "解表药",
+        title: guideText.feedbackTitle,
+        body: guideText.feedbackBody,
+        selector: ".fr-feedback-button",
+        before: () => window.scrollTo(0, 0),
+      },
+      {
+        page: "index",
+        title: guideText.sponsorTitle,
+        body: guideText.sponsorBody,
+        selector: ".fr-utility-desktop .fr-sponsor-button",
+      },
+    ]
+
+    const mobileSteps = [
+      { page: "index", title: guideText.welcomeTitle, body: guideText.welcomeBody, selector: null },
+      {
+        page: "解表药",
+        title: guideText.mobileMenuTitle,
+        body: guideText.mobileMenuBody,
+        selector: ".mobile-explorer",
+        before: async () => {
+          await setDrawer(false)
+          window.scrollTo(0, 0)
+        },
+      },
+      {
+        page: "解表药",
+        title: guideText.mobileTreeTitle,
+        body: guideText.mobileTreeBody,
+        selector: ".explorer-content",
+        before: async () => {
+          await setDrawer(true)
+          await wait(250)
+        },
+      },
+      {
+        page: "解表药",
+        title: guideText.graphTitle,
+        body: guideText.graphBody,
+        selector: ".graph",
+        before: async () => {
+          await setDrawer(false)
+          await wait(150)
+        },
+      },
+      {
+        page: "解表药",
+        title: guideText.backlinksTitle,
+        body: guideText.backlinksBody,
+        selector: ".backlinks",
+      },
+      {
+        page: "解表药",
+        title: guideText.feedbackTitle,
+        body: guideText.feedbackBody,
+        selector: ".fr-feedback-button",
+        before: () => window.scrollTo(0, 0),
+      },
+      {
+        page: "index",
+        title: guideText.sponsorTitle,
+        body: guideText.sponsorBody,
+        selector: ".fr-utility-mobile .fr-sponsor-button",
+        before: async () => {
+          await setDrawer(true)
+          await wait(250)
+        },
+      },
+    ]
+
+    const steps = mobile ? mobileSteps : desktopSteps
     const root = document.createElement("div")
-    root.className = "fr-guide"
+    root.className = `fr-guide${mobile ? " fr-guide-mobile" : ""}`
     root.innerHTML = `
       <div class="fr-guide-backdrop"></div>
       <div class="fr-guide-spot" hidden></div>
@@ -436,18 +560,28 @@
     const close = () => {
       root.remove()
       document.body.classList.remove("fr-guide-open")
+      guideState = null
+      setDrawer(false)
     }
 
     const placeCard = (target, center) => {
-      card.classList.toggle("is-center", center)
+      card.classList.toggle("is-center", !!center && !mobile)
       card.style.left = ""
       card.style.top = ""
-      if (center || !target) {
+
+      if (!target) {
         spot.hidden = true
         backdrop.hidden = false
         return
       }
+
       const rect = target.getBoundingClientRect()
+      if (!rect.width || !rect.height) {
+        spot.hidden = true
+        backdrop.hidden = false
+        return
+      }
+
       const padding = 6
       spot.hidden = false
       backdrop.hidden = true
@@ -455,6 +589,8 @@
       spot.style.top = `${rect.top - padding}px`
       spot.style.width = `${rect.width + padding * 2}px`
       spot.style.height = `${rect.height + padding * 2}px`
+
+      if (mobile) return
 
       window.requestAnimationFrame(() => {
         const cardWidth = card.offsetWidth
@@ -470,10 +606,21 @@
       })
     }
 
-    const render = () => {
+    const render = async () => {
       const step = steps[index]
+      if (step.page !== currentSlug()) {
+        await navigateTo(step.page)
+        await wait(300)
+      }
+      if (step.before) await step.before()
+
+      const target = step.selector ? document.querySelector(step.selector) : null
+      if (target && target.getClientRects().length) {
+        target.scrollIntoView({ block: mobile ? "center" : "nearest", behavior: "instant" })
+      }
+
       card.innerHTML = `
-        <div class="fr-guide-kicker">新手引导 ${index + 1} / ${steps.length}</div>
+        <div class="fr-guide-kicker">初次带路 ${index + 1} / ${steps.length}</div>
         <h3 id="fr-guide-title">${step.title}</h3>
         <p>${step.body}</p>
         <div class="fr-guide-actions">
@@ -485,14 +632,31 @@
       `
       card.querySelector(".fr-guide-skip").addEventListener("click", close)
       const prev = card.querySelector(".fr-guide-prev")
-      if (prev) prev.addEventListener("click", () => { index -= 1; render() })
-      card.querySelector(".fr-guide-next").addEventListener("click", () => {
-        if (index === steps.length - 1) close()
-        else { index += 1; render() }
+      if (prev) {
+        prev.addEventListener("click", async () => {
+          if (index === 0) return
+          index -= 1
+          await render()
+        })
+      }
+      card.querySelector(".fr-guide-next").addEventListener("click", async () => {
+        if (index === steps.length - 1) {
+          close()
+          return
+        }
+        index += 1
+        await render()
       })
-      placeCard(step.target, !step.target)
+      placeCard(target, !target)
     }
 
+    guideState = { root, close, render }
+    const keepMounted = () => {
+      if (!guideState) return
+      if (!root.isConnected) document.body.appendChild(root)
+      document.body.classList.add("fr-guide-open")
+    }
+    document.addEventListener("nav", keepMounted)
     backdrop.hidden = false
     render()
   }
