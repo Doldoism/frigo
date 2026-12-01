@@ -45,3 +45,21 @@ node .\quartz\bootstrap-cli.mjs build --serve
 - Output directory：`public`
 - Node：22（仓库已有 `.node-version`）
 - 自定义域：`frigo.doldo.top`
+
+## 第一次推送前：GitHub 部署密钥
+
+这台电脑已经生成了一个只对 `frigo` 仓库有写权限的 SSH 部署密钥。
+
+1. 打开 GitHub 仓库 → Settings → Deploy keys → Add deploy key。
+2. Title 随便填，比如 `Doldo Windows`。
+3. 粘贴公钥（私钥不要外发）：
+
+```text
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINXTf89h0kD7ug81uoBw1y24M5o4vuGdSlMGKpS/+WzK doldo-frigo-deploy
+```
+
+4. 勾选 **Allow write access**。
+5. 点 Add key。
+
+添加后告诉我，我执行第一次推送；以后 `发布文库.cmd` 就能直接推送。
+
