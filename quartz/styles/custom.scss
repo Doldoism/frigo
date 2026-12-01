@@ -985,6 +985,23 @@ body.fr-guide-open {
   overflow: hidden;
 }
 
+@media (max-width: 800px) {
+  body.fr-guide-open {
+    overflow: auto;
+  }
+
+  .fr-guide-mobile .fr-guide-card {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    top: auto;
+    width: auto;
+    max-height: 55vh;
+    overflow-y: auto;
+    transform: none;
+  }
+}
+
 :root[saved-theme="dark"] .fr-sponsor-dialog,
 :root[saved-theme="dark"] .fr-guide-card {
   background: var(--fr-paper);
