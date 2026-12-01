@@ -159,8 +159,8 @@
           <input type="hidden" name="url" />
           <input type="hidden" name="_subject" />
           <input type="text" name="_gotcha" class="fr-feedback-gotcha" tabindex="-1" autocomplete="off" />
-          <label>称呼（可不填）<input type="text" name="name" maxlength="80" autocomplete="name" /></label>
-          <label>想反馈什么？<textarea name="message" rows="5" maxlength="2000" required></textarea></label>
+          <label>您的真实姓名：<input type="text" name="name" maxlength="80" autocomplete="name" /></label>
+          <label>您的反馈与建议：<textarea name="message" rows="5" maxlength="2000" required></textarea></label>
           <div class="fr-feedback-actions">
             <button type="submit">发送</button>
             <span class="fr-feedback-status" role="status"></span>
@@ -217,7 +217,7 @@
     form.querySelector(".fr-feedback-status").textContent = ""
     modal.hidden = false
     document.body.classList.add("fr-feedback-open")
-    window.setTimeout(() => form.querySelector('textarea[name="message"]').focus(), 50)
+    window.setTimeout(() => form.querySelector('input[name="name"]').focus(), 50)
   }
 
   const addFeedbackButton = () => {
