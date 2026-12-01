@@ -4,6 +4,26 @@
   const ORDER_URL = `${BASE}/static/nav-order.txt`
   const INDEX_URL = `${BASE}/static/contentIndex.json`
   const FEEDBACK_ENDPOINT = "https://formspree.io/f/xrpqwdpz"
+  let drawerOpenedAt = 0
+
+  document.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.target instanceof Element && event.target.closest(".mobile-explorer")) {
+        drawerOpenedAt = performance.now()
+      }
+    },
+    { capture: true, passive: true },
+  )
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.target instanceof Element && event.target.closest(".mobile-explorer")) {
+        drawerOpenedAt = performance.now()
+      }
+    },
+    { capture: true, passive: true },
+  )
 
   let orderPromise = null
   let indexPromise = null
@@ -332,6 +352,7 @@
   }
 
   const openSponsor = () => {
+    if (performance.now() - drawerOpenedAt < 600) return
     const modal = ensureSponsorModal()
     setSponsorAmount(modal, null)
     modal.hidden = false
