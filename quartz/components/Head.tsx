@@ -147,7 +147,7 @@ export default (() => {
             `,
           }}
         />
-        <script src={joinSegments(baseDir, "static/fr-custom.js")} defer />
+        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=2"} defer />
       </head>
     )
   }
