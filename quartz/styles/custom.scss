@@ -1000,6 +1000,11 @@ body.fr-guide-open {
     overflow-y: auto;
     transform: none;
   }
+
+  .fr-guide-mobile .fr-guide-card.is-top {
+    top: 12px;
+    bottom: auto;
+  }
 }
 
 :root[saved-theme="dark"] .fr-sponsor-dialog,
@@ -1113,9 +1118,9 @@ body.fr-guide-open {
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem;
-    margin: 0 0 0.9rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--fr-line);
+    margin: 0.9rem 0 0;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--fr-line);
   }
 
   .sidebar.left {
