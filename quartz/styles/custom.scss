@@ -1123,6 +1123,44 @@ body.fr-guide-open {
     border-bottom: 1px solid var(--fr-line);
   }
 
+  .fr-utility-mobile .fr-feedback-button {
+    margin-left: 0;
+    padding: 0.16rem 0.55rem;
+    line-height: 1.3;
+  }
+
+  /* The drawer already covers the page; make its top strip paper instead of
+     leaving a blue header corner visible above it. */
+  body:has(.explorer:not(.collapsed)) .sidebar.left {
+    background-color: var(--fr-paper);
+    color: var(--fr-ink);
+  }
+
+  body:has(.explorer:not(.collapsed)) .sidebar.left .page-title a,
+  body:has(.explorer:not(.collapsed)) .sidebar.left .search-button {
+    color: var(--fr-ink);
+  }
+
+  body:has(.explorer:not(.collapsed)) .sidebar.left .search-button {
+    border-color: var(--fr-line);
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  :root[saved-theme="dark"] body:has(.explorer:not(.collapsed)) .sidebar.left .search-button {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  body:has(.explorer:not(.collapsed)) .sidebar.left .darkmode svg {
+    fill: var(--fr-ink);
+  }
+
+  .sidebar.left .explorer-content {
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch;
+  }
+
   .sidebar.left {
     position: sticky;
     top: 0;
