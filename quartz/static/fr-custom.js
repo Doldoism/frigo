@@ -374,15 +374,6 @@
       }
     }
     if (mobile) {
-      if (!mobile.querySelector(".fr-feedback-drawer-button")) {
-        const feedback = document.createElement("button")
-        feedback.type = "button"
-        feedback.className = "fr-feedback-button fr-feedback-drawer-button"
-        feedback.textContent = "反馈"
-        feedback.setAttribute("aria-label", "给这篇笔记反馈")
-        feedback.addEventListener("click", openFeedback)
-        mobile.appendChild(feedback)
-      }
       if (!mobile.querySelector(".fr-sponsor-button")) {
         mobile.appendChild(makeButton())
       }
