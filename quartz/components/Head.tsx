@@ -162,11 +162,19 @@ export default (() => {
                 document.addEventListener("touchmove", (event) => {
                   if (!isMobile() || event.touches.length !== 1) return;
                   if (document.body.classList.contains("fr-guide-open")) return;
-                  if (drawerOpen()) return;
 
                   const touch = event.touches[0];
                   const dx = touch.clientX - startX;
                   const dy = touch.clientY - startY;
+
+                  if (drawerOpen()) {
+                    if (!horizontal && dx < -55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+                      const el = drawer();
+                      if (el) el.classList.add("collapsed");
+                      horizontal = true;
+                    }
+                    return;
+                  }
 
                   if (!horizontal && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
                     if (dx > 0) {
@@ -197,7 +205,7 @@ export default (() => {
             `,
           }}
         />
-        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=9"} defer />
+        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=10"} defer />
       </head>
     )
   }

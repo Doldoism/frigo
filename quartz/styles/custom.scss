@@ -1155,9 +1155,21 @@ body.fr-guide-open {
   }
 
   .sidebar.left .explorer-content {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sidebar.left .explorer-content > .explorer-ul {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
     padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
 
