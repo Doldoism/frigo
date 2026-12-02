@@ -501,9 +501,160 @@ article th {
   gap: 1.4rem;
 }
 
+/* --- persistent music player ------------------------------------------- */
+
+.fr-music-player {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.55rem 0.55rem 0.45rem;
+  border: 1px solid var(--fr-line);
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.fr-music-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.fr-music-cover {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  object-fit: cover;
+  border: 1px solid var(--fr-line);
+  background: var(--fr-code-bg);
+}
+
+.fr-music-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.fr-music-title,
+.fr-music-artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fr-music-title {
+  color: var(--fr-ink);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.fr-music-artist {
+  color: var(--fr-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.fr-music-play {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--fr-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fr-blue);
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fr-music-play:hover {
+  background: var(--fr-blue);
+  color: var(--fr-paper);
+}
+
+.fr-music-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.38rem;
+  color: var(--fr-muted);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.fr-music-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 12px;
+  margin: 0;
+  accent-color: var(--fr-orange);
+  cursor: pointer;
+}
+
+.fr-music-lyrics {
+  margin-top: 0.28rem;
+  padding-right: 1.8rem;
+  color: var(--fr-ink);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.fr-music-lyrics.is-hidden {
+  display: none;
+}
+
+.fr-music-lyric-original,
+.fr-music-lyric-translation {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fr-music-lyric-translation {
+  color: var(--fr-muted);
+}
+
+.fr-music-lyric-toggle {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.32rem;
+  padding: 0.05rem 0.18rem;
+  border: 0;
+  background: transparent;
+  color: var(--fr-muted);
+  font: inherit;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.fr-music-lyric-toggle:hover,
+.fr-music-lyric-toggle.is-off {
+  color: var(--fr-orange);
+}
+
+:root[saved-theme="dark"] .fr-music-player {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 1199px) {
+  .fr-music-player {
+    order: 99;
+    flex: 1 1 100%;
+  }
+}
+
+/* Keep the graph slightly shorter now that the player occupies the top. */
 .graph .graph-container {
   border: 1px solid var(--fr-line);
   background: #ffffff;
+  height: 215px;
+}
+
+.graph .graph-container canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 :root[saved-theme="dark"] .graph .graph-container {
