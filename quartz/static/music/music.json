@@ -1,9 +1,22 @@
 {
-  "title": "時空の旅人",
-  "artist": "竹内まりや",
-  "album": "Request",
-  "duration": 268.682449,
-  "audio": "竹内まりや - 時空の旅人.mp3",
-  "cover": "cover.jpg",
-  "lrc": "竹内まりや - 時空の旅人.lrc"
+  "tracks": [
+    {
+      "title": "時空の旅人",
+      "artist": "竹内まりや",
+      "album": "Request",
+      "duration": 268.682449,
+      "audio": "竹内まりや - 時空の旅人.mp3",
+      "cover": "cover.jpg",
+      "lrc": "竹内まりや - 時空の旅人.lrc"
+    },
+    {
+      "title": "枯葉",
+      "artist": "椎名林檎",
+      "album": "唄ひ手冥利~其ノ壱~",
+      "duration": 390.293333,
+      "audio": "椎名林檎 - 枯葉.mp3",
+      "cover": "cover-kareha.jpg",
+      "lrc": "椎名林檎 - 枯葉.lrc"
+    }
+  ]
 }
