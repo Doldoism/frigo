@@ -125,50 +125,6 @@ export default (() => {
             return resource
           }
         })}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (() => {
-                const isMobile = () => window.innerWidth <= 800;
-                const drawer = () => document.querySelector(".explorer");
-                const drawerOpen = () => {
-                  const el = drawer();
-                  return !!el && !el.classList.contains("collapsed");
-                };
-
-                let startX = 0;
-                let startY = 0;
-                let horizontal = false;
-                document.addEventListener("touchstart", (event) => {
-                  if (!isMobile() || event.touches.length !== 1) return;
-                  const touch = event.touches[0];
-                  startX = touch.clientX;
-                  startY = touch.clientY;
-                  horizontal = false;
-                }, { passive: true });
-
-                document.addEventListener("touchmove", (event) => {
-                  if (!isMobile() || event.touches.length !== 1) return;
-                  if (document.body.classList.contains("fr-guide-open")) return;
-
-                  const touch = event.touches[0];
-                  const dx = touch.clientX - startX;
-                  const dy = touch.clientY - startY;
-
-                  if (drawerOpen()) {
-                    return;
-                  }
-
-                  if (!horizontal && dx > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-                    const el = drawer();
-                    if (el) el.classList.remove("collapsed");
-                    horizontal = true;
-                  }
-                }, { passive: true });
-              })();
-            `,
-          }}
-        />
         <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=13"} defer />
         <script src={joinSegments(baseDir, "static/music-player.js") + "?v=3"} defer />
       </head>
