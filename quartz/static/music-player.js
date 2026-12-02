@@ -58,7 +58,7 @@
     if (!data) return
     if (!audio) {
       audio = new Audio()
-      audio.preload = "metadata"
+      audio.preload = "none"
       audio.src = assetUrl(data.audio)
       audio.addEventListener("timeupdate", updatePlayer)
       audio.addEventListener("loadedmetadata", updatePlayer)
@@ -132,6 +132,7 @@
           <div class="fr-music-artist"></div>
         </div>
         <button type="button" class="fr-music-play" aria-label="播放">▶</button>
+        <button type="button" class="fr-music-lyric-toggle" aria-label="显示或隐藏歌词">词</button>
       </div>
       <div class="fr-music-progress">
         <span class="fr-music-current">0:00</span>
@@ -142,7 +143,6 @@
         <div class="fr-music-lyric-original"></div>
         <div class="fr-music-lyric-translation"></div>
       </div>
-      <button type="button" class="fr-music-lyric-toggle" aria-label="显示或隐藏歌词">词</button>
     `
     return player
   }
