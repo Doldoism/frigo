@@ -194,9 +194,13 @@
           <div class="fr-music-artist"></div>
         </div>
         <div class="fr-music-controls">
-          <button type="button" class="fr-music-prev" aria-label="上一曲">‹</button>
+          <button type="button" class="fr-music-prev" aria-label="上一曲">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2.5h1.7v11H1zM15 2.5v11L8.2 8zM8 2.5v11L1.2 8z"/></svg>
+          </button>
           <button type="button" class="fr-music-play" aria-label="播放">▶</button>
-          <button type="button" class="fr-music-next" aria-label="下一曲">›</button>
+          <button type="button" class="fr-music-next" aria-label="下一曲">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.3 2.5H15v11h-1.7zM1 2.5v11L7.8 8zM8 2.5v11L14.8 8z"/></svg>
+          </button>
           <button type="button" class="fr-music-lyric-toggle" aria-label="显示或隐藏歌词">词</button>
         </div>
       </div>
