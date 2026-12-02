@@ -505,13 +505,16 @@ article th {
 /* --- persistent music player ------------------------------------------- */
 
 .fr-music-player {
+  --music-blue: #4e65a4;
+  --music-paper: #fcfbf7;
+  --music-orange: #e5603f;
   box-sizing: border-box;
   width: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--fr-line);
-  background: var(--fr-paper);
+  background: var(--music-paper);
 }
 
 .fr-music-top {
@@ -521,8 +524,8 @@ article th {
   min-width: 0;
   height: 53px;
   padding: 0 0.4rem;
-  background: var(--fr-blue);
-  color: var(--fr-paper);
+  background: var(--music-blue);
+  color: var(--music-paper);
 }
 
 .fr-music-cover {
@@ -549,7 +552,7 @@ article th {
 }
 
 .fr-music-title {
-  color: var(--fr-paper);
+  color: var(--music-paper);
   font-size: 0.82rem;
   line-height: 1.3;
 }
@@ -560,6 +563,39 @@ article th {
   line-height: 1.3;
 }
 
+.fr-music-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.08rem;
+  flex: 0 0 auto;
+}
+
+.fr-music-prev,
+.fr-music-next {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--music-paper);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fr-music-prev:hover:not(:disabled),
+.fr-music-next:hover:not(:disabled) {
+  color: var(--music-orange);
+}
+
+.fr-music-prev:disabled,
+.fr-music-next:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
 .fr-music-play {
   flex: 0 0 22px;
   width: 22px;
@@ -568,7 +604,7 @@ article th {
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
   background: transparent;
-  color: var(--fr-paper);
+  color: var(--music-paper);
   font: inherit;
   font-size: 0.62rem;
   line-height: 1;
@@ -576,9 +612,9 @@ article th {
 }
 
 .fr-music-play:hover {
-  border-color: var(--fr-orange);
-  background: var(--fr-orange);
-  color: var(--fr-paper);
+  border-color: var(--music-orange);
+  background: var(--music-orange);
+  color: var(--music-paper);
 }
 
 .fr-music-lyric-toggle {
@@ -586,16 +622,23 @@ article th {
   padding: 0 0.08rem;
   border: 0;
   background: transparent;
-  color: var(--fr-orange);
+  color: var(--music-orange);
   font: inherit;
   font-size: 0.92rem;
   line-height: 1.2;
   cursor: pointer;
 }
 
-.fr-music-lyric-toggle:hover,
+.fr-music-lyric-toggle:hover {
+  color: var(--music-paper);
+}
+
 .fr-music-lyric-toggle.is-off {
-  color: rgba(252, 251, 247, 0.72);
+  color: var(--music-paper);
+}
+
+.fr-music-lyric-toggle.is-off:hover {
+  color: var(--music-orange);
 }
 
 .fr-music-progress {
@@ -604,7 +647,7 @@ article th {
   gap: 0.35rem;
   min-height: 24px;
   padding: 0.18rem 0.4rem 0.2rem;
-  background: var(--fr-blue);
+  background: var(--music-blue);
   color: rgba(252, 251, 247, 0.76);
   font-size: 0.6rem;
   line-height: 1;
@@ -629,7 +672,7 @@ article th {
   border-radius: 0;
   background: linear-gradient(
     to right,
-    var(--fr-orange) 0 var(--music-progress),
+    var(--music-orange) 0 var(--music-progress),
     rgba(252, 251, 247, 0.38) var(--music-progress) 100%
   );
 }
@@ -650,7 +693,7 @@ article th {
   border-radius: 0;
   background: linear-gradient(
     to right,
-    var(--fr-orange) 0 var(--music-progress),
+    var(--music-orange) 0 var(--music-progress),
     rgba(252, 251, 247, 0.38) var(--music-progress) 100%
   );
 }
@@ -665,8 +708,8 @@ article th {
 .fr-music-lyrics {
   padding: 0.28rem 0.4rem 0.3rem;
   border-top: 1px solid rgba(252, 251, 247, 0.22);
-  background: var(--fr-blue);
-  color: var(--fr-paper);
+  background: var(--music-blue);
+  color: var(--music-paper);
   font-size: 0.68rem;
   line-height: 1.3;
 }
@@ -701,6 +744,18 @@ article th {
     padding: 0 0.5rem;
   }
 
+  .fr-music-controls {
+    gap: 0.16rem;
+  }
+
+  .fr-music-prev,
+  .fr-music-next {
+    flex-basis: 24px;
+    width: 24px;
+    height: 30px;
+    font-size: 1.2rem;
+  }
+
   .fr-music-play {
     flex-basis: 30px;
     width: 30px;
@@ -711,7 +766,7 @@ article th {
   .fr-music-lyric-toggle {
     margin-left: 0.12rem;
     padding: 0 0.28rem;
-    font-size: 0.78rem;
+    font-size: 0.95rem;
   }
 
   .fr-music-progress {
