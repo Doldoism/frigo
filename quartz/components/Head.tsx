@@ -170,7 +170,7 @@ export default (() => {
           }}
         />
         <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=13"} defer />
-        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=2"} defer />
+        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=3"} defer />
       </head>
     )
   }

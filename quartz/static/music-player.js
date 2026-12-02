@@ -89,6 +89,10 @@
     const range = player.querySelector(".fr-music-range")
     range.max = String(duration || 0)
     range.value = String(Math.min(current, duration || 0))
+    range.style.setProperty(
+      "--music-progress",
+      `${duration > 0 ? Math.min(100, (current / duration) * 100) : 0}%`,
+    )
 
     const currentLyric = lyrics.reduce(
       (found, line) => (line.time <= current + 0.15 ? line : found),
