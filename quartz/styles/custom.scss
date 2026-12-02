@@ -540,9 +540,8 @@ article th {
 }
 
 .fr-music-meta {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-width: 0;
-  max-width: 40%;
 }
 
 .fr-music-title,
@@ -576,8 +575,8 @@ article th {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 20px;
-  width: 20px;
+  flex: 0 0 18px;
+  width: 18px;
   height: 20px;
   padding: 0;
   border: 0;
@@ -589,8 +588,8 @@ article th {
 .fr-music-prev svg,
 .fr-music-next svg {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   fill: currentColor;
 }
 
@@ -628,35 +627,38 @@ article th {
 
 .fr-music-lyric-toggle {
   box-sizing: border-box;
-  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
   margin-left: auto;
-  padding: 0 0.22rem;
-  border: 1px solid var(--music-orange);
-  border-radius: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
   background: transparent;
   color: var(--music-paper);
   font: inherit;
   font-size: 0.92rem;
-  line-height: 1.2;
+  line-height: 1;
   cursor: pointer;
 }
 
-.fr-music-lyric-toggle:hover {
-  border-color: var(--music-orange);
+.fr-music-lyric-toggle:not(.is-off) {
   background: var(--music-orange);
-  color: var(--music-paper);
+}
+
+.fr-music-lyric-toggle:not(.is-off):hover {
+  background: #d95436;
 }
 
 .fr-music-lyric-toggle.is-off {
-  border-color: transparent;
   background: transparent;
-  color: var(--music-paper);
 }
 
 .fr-music-lyric-toggle.is-off:hover {
-  border-color: var(--music-orange);
-  background: transparent;
-  color: var(--music-paper);
+  background: rgba(229, 96, 63, 0.22);
 }
 
 .fr-music-progress {
@@ -768,15 +770,15 @@ article th {
 
   .fr-music-prev,
   .fr-music-next {
-    flex-basis: 28px;
-    width: 28px;
+    flex-basis: 26px;
+    width: 26px;
     height: 30px;
   }
 
   .fr-music-prev svg,
   .fr-music-next svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .fr-music-play {
@@ -787,18 +789,17 @@ article th {
   }
 
   .fr-music-lyric-toggle {
-    margin-left: 0.12rem;
-    padding: 0 0.28rem;
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+    margin-left: auto;
+    padding: 0;
     font-size: 0.95rem;
   }
 
   .fr-music-progress {
     min-height: 28px;
     padding: 0.22rem 0.5rem 0.24rem;
-  }
-
-  .fr-music-meta {
-    max-width: 40%;
   }
 
   .fr-music-lyrics {
