@@ -323,7 +323,7 @@
       <div class="fr-sponsor-dialog" role="dialog" aria-modal="true" aria-labelledby="fr-sponsor-heading">
         <button type="button" class="fr-sponsor-close" aria-label="关闭赞助窗口">×</button>
         <h3 id="fr-sponsor-heading">赞助Doldo</h3>
-        <p class="fr-sponsor-intro">我的付出能够换来你一次慷慨的捐助吗？</p>
+        <p class="fr-sponsor-intro">一次慷慨捐助，为着世界上更多的爱与奉献</p>
         <div class="fr-sponsor-amounts" role="group" aria-label="选择赞助金额">
           ${SPONSOR_AMOUNTS.map(
             (item) => `<button type="button" class="fr-sponsor-amount" data-amount="${item.value}">${item.label}</button>`,
@@ -334,7 +334,7 @@
           <p class="fr-sponsor-placeholder">请选择金额</p>
           <img class="fr-sponsor-qr" alt="微信赞助二维码" hidden />
         </div>
-        <p class="fr-sponsor-scan">微信扫一扫，或长按识别二维码。金额已经设置好。</p>
+        <p class="fr-sponsor-scan">微信扫一扫，或长按识别二维码。</p>
         <p class="fr-sponsor-thanks">谢谢你的支持。</p>
       </div>
     `
@@ -500,7 +500,7 @@
     sponsorBody:
       "如果Doldo的工作帮到了你，你可以慷慨捐助几毛几块钱，帮助我回回血（哭）。",
     mobileMenuTitle: "左栏入口",
-    mobileMenuBody: "手机上图谱在正文下面。左上角 ☰ 是目录入口，先从这里打开左栏。",
+    mobileMenuBody: "手机上图谱在正文下面。左上角的 ☰ 按钮是目录入口，先从这里打开左栏。",
     mobileTreeTitle: "目录与搜索",
     mobileTreeBody: "搜索框可以找笔记；下面是目录，点笔记名就能进入。",
   }
@@ -509,7 +509,7 @@
     document.querySelectorAll(".fr-guide-toast").forEach((el) => el.remove())
     const toast = document.createElement("div")
     toast.className = "fr-guide-toast"
-    toast.textContent = "以后可以点左栏的 ? 重新查看"
+    toast.textContent = "新手引导可以点左栏的 “?” 重新查看"
     document.body.appendChild(toast)
     window.setTimeout(() => toast.remove(), 2500)
   }
