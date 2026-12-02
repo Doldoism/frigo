@@ -586,19 +586,16 @@ article th {
   padding: 0 0.08rem;
   border: 0;
   background: transparent;
-  color: var(--fr-orange-deep);
+  color: var(--fr-orange);
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   line-height: 1.2;
   cursor: pointer;
 }
 
-.fr-music-lyric-toggle:hover {
-  color: rgba(252, 251, 247, 0.72);
-}
-
+.fr-music-lyric-toggle:hover,
 .fr-music-lyric-toggle.is-off {
-  color: var(--fr-orange-deep);
+  color: rgba(252, 251, 247, 0.72);
 }
 
 .fr-music-progress {
