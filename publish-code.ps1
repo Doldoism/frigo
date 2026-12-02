@@ -7,17 +7,22 @@ if (-not (Test-Path -LiteralPath $head)) {
     throw "Missing Head.tsx"
 }
 
-# Bump the cache-busting version whenever code is published.
+# Bump cache-busting versions whenever code is published.
 $text = [System.IO.File]::ReadAllText($head, [System.Text.Encoding]::UTF8)
-$pattern = 'fr-custom\.js"\)\s*\+\s*"\?v=(\d+)"'
-$match = [regex]::Match($text, $pattern)
-if ($match.Success) {
-    $next = [int]$match.Groups[1].Value + 1
-    $replacement = 'fr-custom.js") + "?v=' + $next + '"'
-    $text = [regex]::Replace($text, $pattern, $replacement)
-    [System.IO.File]::WriteAllText($head, $text, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Bumped fr-custom.js cache version to v=$next"
+$scripts = @(
+    @{ Name = "fr-custom"; Pattern = 'fr-custom\.js"\)\s*\+\s*"\?v=(\d+)"'; Replacement = 'fr-custom.js") + "?v={0}"' },
+    @{ Name = "music-player"; Pattern = 'music-player\.js"\)\s*\+\s*"\?v=(\d+)"'; Replacement = 'music-player.js") + "?v={0}"' }
+)
+foreach ($script in $scripts) {
+    $match = [regex]::Match($text, $script.Pattern)
+    if ($match.Success) {
+        $next = [int]$match.Groups[1].Value + 1
+        $replacement = $script.Replacement -f $next
+        $text = [regex]::Replace($text, $script.Pattern, $replacement)
+        Write-Host "Bumped $($script.Name).js cache version to v=$next"
+    }
 }
+[System.IO.File]::WriteAllText($head, $text, [System.Text.UTF8Encoding]::new($false))
 
 Write-Host "1/3 Building the site..."
 & npm.cmd run quartz -- build
@@ -28,6 +33,7 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "2/3 Staging code and configuration files..."
 $paths = @(
     "quartz/static/fr-custom.js",
+    "quartz/static/music-player.js",
     "quartz/styles/custom.scss",
     "quartz/components/Head.tsx",
     "quartz.config.yaml",
@@ -35,6 +41,7 @@ $paths = @(
     "quartz/static/icon.png",
     "quartz/static/favicon.ico",
     "quartz/static/sponsor",
+    "quartz/static/music",
     "quartz/static/fonts",
     "scripts",
     "package.json",

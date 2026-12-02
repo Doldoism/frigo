@@ -15,7 +15,9 @@ export default (() => {
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
-      (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
+      fileData.slug === "index"
+        ? "Doldo冷冻库"
+        : (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
     const description =
       fileData.frontmatter?.socialDescription ??
       fileData.frontmatter?.description ??
@@ -168,6 +170,7 @@ export default (() => {
           }}
         />
         <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=13"} defer />
+        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=1"} defer />
       </head>
     )
   }
