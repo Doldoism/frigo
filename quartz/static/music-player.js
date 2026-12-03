@@ -229,9 +229,12 @@
       bindPlayer(player)
     }
     if (window.innerWidth <= 800 && article) {
-      article.insertAdjacentElement("afterend", player)
       const pagination = document.querySelector(".fr-prevnext")
-      if (pagination) player.insertAdjacentElement("afterend", pagination)
+      if (pagination) {
+        pagination.insertAdjacentElement("afterend", player)
+      } else {
+        article.insertAdjacentElement("afterend", player)
+      }
     } else if (sidebar) {
       sidebar.prepend(player)
     }
