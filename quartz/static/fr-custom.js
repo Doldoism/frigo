@@ -163,12 +163,7 @@
 
     if (prev) nav.appendChild(makeLink(prev, "prev"))
     if (next) nav.appendChild(makeLink(next, "next"))
-    const player = article.nextElementSibling
-    if (player && player.classList.contains("fr-music-player")) {
-      player.insertAdjacentElement("afterend", nav)
-    } else {
-      article.insertAdjacentElement("afterend", nav)
-    }
+    article.insertAdjacentElement("afterend", nav)
   }
 
   const ensureFeedbackModal = () => {
