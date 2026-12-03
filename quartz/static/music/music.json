@@ -35,6 +35,15 @@
       "audio": "椎名林檎 宇多田ヒカル - i won't last a day without you.mp3",
       "cover": "cover-kareha.jpg",
       "lrc": "椎名林檎 宇多田ヒカル - i won't last a day without you.lrc"
-    }    
+    },
+        {
+      "title": "黒いオルフェ",
+      "artist": "椎名林檎",
+      "album": "唄ひ手冥利~其ノ壱~",
+      "duration": 290.426667,
+      "audio": "椎名林檎 - 黒いオルフェ.mp3",
+      "cover": "cover-kareha.jpg",
+      "lrc": "椎名林檎 - 黒いオルフェ.lrc"
+    } 
   ]
 }
