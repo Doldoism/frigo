@@ -758,6 +758,12 @@ article th {
 }
 
 @media (max-width: 800px) {
+  .center > .fr-music-player {
+    width: 100%;
+    max-width: 520px;
+    margin: 1.2rem 0 0.9rem;
+  }
+
   .fr-music-top {
     height: 52px;
     gap: 0.6rem;

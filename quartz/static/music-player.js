@@ -220,13 +220,20 @@
   const ensurePlayer = async () => {
     await ensureAudio()
     if (!tracks.length) return
+    const article = document.querySelector(".center > article")
     const sidebar = document.querySelector(".sidebar.right")
-    if (!sidebar) return
-    let player = sidebar.querySelector(".fr-music-player")
+    if (!article && !sidebar) return
+    let player = document.querySelector(".fr-music-player")
     if (!player) {
       player = createPlayer()
-      sidebar.prepend(player)
       bindPlayer(player)
+    }
+    if (window.innerWidth <= 800 && article) {
+      article.insertAdjacentElement("afterend", player)
+      const pagination = document.querySelector(".fr-prevnext")
+      if (pagination) player.insertAdjacentElement("afterend", pagination)
+    } else if (sidebar) {
+      sidebar.prepend(player)
     }
     updatePlayer()
   }
