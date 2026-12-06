@@ -125,8 +125,22 @@ export default (() => {
             return resource
           }
         })}
-        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=26"} defer />
-        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=18"} defer />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (() => {
+                try {
+                  const path = decodeURIComponent(location.pathname).replace(/\\/+$/, "");
+                  if (path.endsWith("12月4日深夜的自省")) {
+                    document.documentElement.classList.add("fr-locked-page");
+                  }
+                } catch (error) {}
+              })();
+            `,
+          }}
+        />
+        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=27"} defer />
+        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=19"} defer />
       </head>
     )
   }

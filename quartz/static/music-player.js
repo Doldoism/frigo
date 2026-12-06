@@ -229,9 +229,9 @@
       bindPlayer(player)
     }
     if (window.innerWidth <= 800 && article) {
-      const pagination = document.querySelector(".fr-prevnext")
-      if (pagination) {
-        pagination.insertAdjacentElement("afterend", player)
+      const breadcrumb = document.querySelector(".breadcrumb-container")
+      if (breadcrumb) {
+        breadcrumb.insertAdjacentElement("afterend", player)
       } else {
         article.insertAdjacentElement("afterend", player)
       }

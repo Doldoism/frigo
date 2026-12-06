@@ -5,6 +5,9 @@
   const INDEX_URL = `${BASE}/static/contentIndex.json`
   const FEEDBACK_ENDPOINT = "https://formspree.io/f/xrpqwdpz"
   const GUIDE_KEY = "frigo-guide-done-v1"
+  const LOCKED_SLUG = "12月4日深夜的自省"
+  const LOCK_KEY = "frigo-unlocked-private-reflection"
+  const LOCK_PASSWORD = "LIMENGHAN"
   let drawerOpenedAt = 0
 
   document.addEventListener(
@@ -752,11 +755,67 @@
     }
   }
 
+  const ensureLock = () => {
+    const article = document.querySelector(".center > article")
+    const locked = currentSlug() === LOCKED_SLUG
+    let unlocked = false
+    try {
+      unlocked = sessionStorage.getItem(LOCK_KEY) === "1"
+    } catch (error) {
+      unlocked = false
+    }
+
+    const shouldLock = locked && !unlocked
+    document.documentElement.classList.toggle("fr-locked-page", shouldLock)
+
+    if (!shouldLock) {
+      document.querySelectorAll(".fr-lock-card").forEach((el) => el.remove())
+      return
+    }
+    if (!article) return
+
+    let card = document.querySelector(".fr-lock-card")
+    if (!card) {
+      card = document.createElement("div")
+      card.className = "fr-lock-card"
+      card.innerHTML = `
+        <h2>这篇笔记已锁定</h2>
+        <p class="fr-lock-note">输入密码后查看正文。</p>
+        <form class="fr-lock-form">
+          <input class="fr-lock-input" type="password" autocomplete="current-password" placeholder="密码" aria-label="笔记密码" />
+          <button type="submit">解锁</button>
+        </form>
+        <p class="fr-lock-error" role="alert"></p>
+      `
+      card.querySelector(".fr-lock-form").addEventListener("submit", (event) => {
+        event.preventDefault()
+        const input = card.querySelector(".fr-lock-input")
+        const error = card.querySelector(".fr-lock-error")
+        const value = input.value.trim().toUpperCase()
+        if (value !== LOCK_PASSWORD) {
+          error.textContent = "密码不对。"
+          input.select()
+          return
+        }
+        try {
+          sessionStorage.setItem(LOCK_KEY, "1")
+        } catch (storageError) {
+          // The page is still unlocked for this view.
+        }
+        document.documentElement.classList.remove("fr-locked-page")
+        card.remove()
+      })
+      article.insertAdjacentElement("afterend", card)
+      card.querySelector(".fr-lock-input").focus()
+    }
+  }
+
   const run = () => {
     addFeedbackButton()
     addPrevNext()
     reorderExplorer()
     ensureSponsorButton()
+    ensureLock()
     startGuide()
   }
 
