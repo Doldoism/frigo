@@ -821,6 +821,12 @@ html.fr-locked-page .center > article {
   display: none;
 }
 
+html.fr-locked-page .page-header .article-title,
+html.fr-locked-page .page-header .note-properties,
+html.fr-locked-page .fr-prevnext {
+  display: none;
+}
+
 .fr-lock-card {
   box-sizing: border-box;
   max-width: 520px;
