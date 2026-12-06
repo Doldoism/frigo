@@ -1,6 +1,15 @@
 {
   "tracks": [
     {
+      "title": "テルーの唄 (歌集バージョン)",
+      "artist": "手嶌葵",
+      "album": "ゲド戦記歌集",
+      "duration": 258.860408,
+      "audio": "手嶌葵 - テルーの呗 (歌集バージョン).mp3",
+      "cover": "cover-gedo.jpg",
+      "lrc": "手嶌葵 - テルーの呗 (歌集バージョン).lrc"
+    },    
+    {
       "title": "Forever Friends",
       "artist": "Daoko",
       "album": "打上花火",
