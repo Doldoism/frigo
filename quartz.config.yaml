@@ -122,7 +122,7 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      title: "中药与方剂学"
+      title: "冷藏"
       folderDefaultState: open
     layout:
       position: left
