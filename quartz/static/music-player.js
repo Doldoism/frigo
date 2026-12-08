@@ -245,6 +245,10 @@
     ensurePlayer()
   }
 
+  document.addEventListener("fr-note-unlocked", () => {
+    if (audio && audio.paused) audio.play().catch(() => {})
+  })
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", run)
   } else {
