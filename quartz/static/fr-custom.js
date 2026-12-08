@@ -532,19 +532,19 @@
     const desktopSteps = [
       { page: "index", title: guideText.welcomeTitle, body: guideText.welcomeBody, selector: null },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.graphTitle,
         body: guideText.graphBody,
         selector: ".graph",
       },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.backlinksTitle,
         body: guideText.backlinksBody,
         selector: ".backlinks",
       },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.feedbackTitle,
         body: guideText.feedbackBody,
         selector: ".fr-feedback-button",
@@ -561,7 +561,7 @@
     const mobileSteps = [
       { page: "index", title: guideText.welcomeTitle, body: guideText.welcomeBody, selector: null },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.mobileMenuTitle,
         body: guideText.mobileMenuBody,
         selector: ".mobile-explorer",
@@ -571,7 +571,7 @@
         },
       },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.graphTitle,
         body: guideText.graphBody,
         selector: ".graph",
@@ -582,14 +582,14 @@
         },
       },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.backlinksTitle,
         body: guideText.backlinksBody,
         selector: ".backlinks",
         top: true,
       },
       {
-        page: "解表药",
+        page: "中药与方剂学/解表药",
         title: guideText.feedbackTitle,
         body: guideText.feedbackBody,
         selector: ".breadcrumb-container .fr-feedback-button",

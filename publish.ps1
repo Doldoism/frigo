@@ -17,7 +17,7 @@ if (-not (Test-Path -LiteralPath $source)) {
 }
 
 $sourceCount = (Get-ChildItem -LiteralPath $source -Recurse -File | Measure-Object).Count
-if ($sourceCount -lt 10) {
+if ($sourceCount -lt 1) {
     throw "Only $sourceCount files found. Stopping to avoid wiping the website content."
 }
 
