@@ -139,8 +139,8 @@ export default (() => {
             `,
           }}
         />
-        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=32"} defer />
-        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=24"} defer />
+        <script src={joinSegments(baseDir, "static/fr-custom.js") + "?v=33"} defer />
+        <script src={joinSegments(baseDir, "static/music-player.js") + "?v=25"} defer />
       </head>
     )
   }

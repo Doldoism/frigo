@@ -804,6 +804,7 @@
         }
         document.documentElement.classList.remove("fr-locked-page")
         card.remove()
+        document.dispatchEvent(new CustomEvent("fr-note-unlocked"))
       })
       article.insertAdjacentElement("afterend", card)
       card.querySelector(".fr-lock-input").focus()
